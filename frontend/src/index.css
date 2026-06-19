@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-surface-950: #050508;
+  --color-surface-900: #0a0a0f;
+  --color-surface-800: #12121a;
+  --color-surface-700: #1a1a26;
+  --color-surface-600: #252533;
+  --color-accent-400: #a78bfa;
+  --color-accent-500: #8b5cf6;
+  --color-accent-600: #7c3aed;
+  --color-glow: #c084fc;
+}
+
+@layer base {
+  * {
+    @apply border-black/8 dark:border-white/10;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-zinc-50 font-sans text-zinc-900 antialiased dark:bg-surface-950 dark:text-white;
+  }
+
+  html.dark body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(139, 92, 246, 0.18), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(192, 132, 252, 0.08), transparent),
+      radial-gradient(ellipse 50% 30% at 0% 100%, rgba(124, 58, 237, 0.06), transparent);
+  }
+
+  html.light body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(139, 92, 246, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(192, 132, 252, 0.04), transparent);
+  }
+
+  ::selection {
+    @apply bg-violet-500/30 text-zinc-900 dark:bg-accent-500/40 dark:text-white;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply border border-black/8 bg-black/[0.03] backdrop-blur-xl dark:border-white/10 dark:bg-white/5;
+  }
+
+  .glass-strong {
+    @apply border border-black/10 bg-white/70 backdrop-blur-2xl dark:border-white/15 dark:bg-white/[0.08];
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-zinc-900 via-violet-700 to-violet-500 bg-clip-text text-transparent dark:from-white dark:via-violet-200 dark:to-violet-400;
+  }
+
+  .glow-ring {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 0 40px -10px rgba(139, 92, 246, 0.35);
+  }
+
+  .mesh-bg {
+    background-image:
+      radial-gradient(at 27% 37%, rgba(139, 92, 246, 0.12) 0, transparent 50%),
+      radial-gradient(at 97% 21%, rgba(192, 132, 252, 0.08) 0, transparent 50%),
+      radial-gradient(at 52% 99%, rgba(124, 58, 237, 0.1) 0, transparent 50%);
+  }
+
+  .clerk-container .cl-rootBox {
+    width: 100%;
+  }
+}

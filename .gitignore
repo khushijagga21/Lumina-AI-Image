@@ -1,0 +1,42 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Local dev data
+backend/local_storage/
+backend/lumina_local.db
+backend/lumina_local.db-*
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.suo
+
+# Logs
+*.log
+logs/
+
+# Cursor / agent artifacts
+.cursor/
+agent-tools/
+agent-transcripts/
